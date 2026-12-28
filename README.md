@@ -1,24 +1,17 @@
-# Screenshot Exact Match
+# Orion International Spa
 
-Implement exactly the screenshot and nothing else
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/538fd320-7430-4665-bc09-43b04b141caa).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Official website for **Orion International Spa** — _Escape · Relax · Rejuvenate_, located at 2nd Floor, The Urbania, Shop No. 220 to 222, Palm Rd, Kudasan, Gandhinagar, Gujarat 382419.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+## Scripts
+
+- `npm run dev` — Start local development server
+- `npm run build` — Build for production
+- `npm run test` — Run tests
+- `npm run lint` — Run ESLint
