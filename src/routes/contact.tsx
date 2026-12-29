@@ -20,11 +20,9 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
-  const todayName = new Intl.DateTimeFormat("en-US", { weekday: "long" }).format(new Date());
-
   return (
     <SiteLayout>
-      <section className="border-b border-border bg-secondary/40 py-14 sm:py-16">
+      <section className="border-b border-border bg-secondary/40 pt-32 pb-14 sm:pt-36 sm:pb-16">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
             Kudasan · Gandhinagar
@@ -81,19 +79,10 @@ function ContactPage() {
 
             <div className="rounded-2xl border border-border bg-card p-6">
               <h2 className="font-display text-2xl font-semibold text-foreground">Opening Hours</h2>
-              <dl className="mt-3 divide-y divide-border/70 text-sm">
-                {SPA_INFO.hours.map((row) => (
-                  <div
-                    key={row.day}
-                    className={`flex items-center justify-between py-2.5 ${
-                      row.day === todayName ? "font-semibold text-primary" : "text-muted-foreground"
-                    }`}
-                  >
-                    <dt>{row.day}</dt>
-                    <dd>{row.time}</dd>
-                  </div>
-                ))}
-              </dl>
+              <div className="mt-3 flex items-center justify-between border-t border-border/70 pt-3 text-sm">
+                <span className="font-medium text-foreground">Open Daily (Mon – Sun)</span>
+                <span className="font-semibold text-primary">11:00 AM – 10:00 PM</span>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -136,19 +125,19 @@ function ContactPage() {
             </div>
           </div>
 
-          <div className="space-y-6 lg:col-span-7">
+          <div className="lg:col-span-7">
             <BookingForm />
-
-            <div className="h-[340px] overflow-hidden rounded-2xl border border-border bg-muted shadow-xs">
-              <iframe
-                title="Orion International Spa Location Map"
-                src={SPA_INFO.mapEmbedUrl}
-                className="h-full w-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
           </div>
+        </div>
+
+        <div className="mt-10 h-[380px] w-full overflow-hidden rounded-2xl border border-border bg-muted shadow-xs sm:h-[420px]">
+          <iframe
+            title="Orion International Spa Location Map"
+            src={SPA_INFO.mapEmbedUrl}
+            className="h-full w-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </div>
       </section>
     </SiteLayout>

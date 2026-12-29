@@ -26,7 +26,6 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   const [navVisible, setNavVisible] = useState(true);
   const lastScrollY = useRef(0);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const isHome = pathname === "/";
 
   useEffect(() => {
     const onScroll = () => {
@@ -54,10 +53,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           navVisible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
         }`}
       >
-        <header className="grid w-full grid-cols-2 items-center gap-3 md:grid-cols-[1fr_auto_1fr]">
+        <header className="grid w-full grid-cols-2 items-center gap-3 lg:grid-cols-[1fr_auto_1fr]">
           {/* Pod 1: Navigation Headings */}
-          <div className="hidden justify-start md:flex">
-            <nav className="pointer-events-auto flex h-11 items-center gap-6 whitespace-nowrap rounded-full border border-border/75 bg-background/85 px-6 text-sm font-medium text-foreground/75 shadow-sm backdrop-blur-md">
+          <div className="hidden justify-start lg:flex">
+            <nav className="pointer-events-auto flex h-11 items-center whitespace-nowrap rounded-full border border-border/75 bg-background/85 text-sm font-medium text-foreground/75 shadow-sm backdrop-blur-md lg:gap-4 lg:px-5 xl:gap-6 xl:px-6">
               {NAV_LINKS.map((item) => (
                 <Link
                   key={item.to}
@@ -84,15 +83,15 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </div>
 
           {/* Pod 2: Original Orion Logo */}
-          <div className="flex justify-start md:justify-center">
+          <div className="flex justify-start lg:justify-center">
             <Link
               to="/"
-              className="pointer-events-auto flex shrink-0 items-center rounded-full border border-border/75 bg-background/85 px-6 py-3 shadow-sm backdrop-blur-md"
+              className="pointer-events-auto flex shrink-0 items-center rounded-full border border-border/75 bg-background/85 px-5 py-2.5 shadow-sm backdrop-blur-md xl:px-6 xl:py-3"
             >
               <img
                 src={SPA_INFO.logo}
                 alt="Orion International Spa"
-                className="h-11 w-auto object-contain sm:h-14"
+                className="h-11 w-auto object-contain xl:h-14"
               />
             </Link>
           </div>
@@ -101,7 +100,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <div className="flex items-center justify-end gap-2">
             <Link
               to="/book"
-              className="pointer-events-auto hidden h-11 items-center rounded-full border border-border/75 bg-card/95 px-6 text-sm font-medium text-foreground shadow-sm backdrop-blur-md transition-all hover:border-primary/40 hover:bg-secondary md:inline-flex"
+              className="pointer-events-auto hidden h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-border/75 bg-card/95 px-5 text-sm font-medium text-foreground shadow-sm backdrop-blur-md transition-all hover:border-primary/40 hover:bg-secondary lg:inline-flex xl:px-6"
             >
               Book Appointment
             </Link>
@@ -109,7 +108,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="pointer-events-auto inline-flex h-11 w-11 items-center justify-center rounded-full border border-border/75 bg-background/90 text-foreground shadow-sm backdrop-blur-md md:hidden"
+              className="pointer-events-auto inline-flex h-11 w-11 items-center justify-center rounded-full border border-border/75 bg-background/90 text-foreground shadow-sm backdrop-blur-md lg:hidden"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -118,7 +117,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </header>
 
         {mobileMenuOpen && (
-          <div className="pointer-events-auto mt-2 rounded-3xl border border-border/80 bg-background/95 p-4 shadow-xl backdrop-blur-xl md:hidden">
+          <div className="pointer-events-auto mt-2 rounded-3xl border border-border/80 bg-background/95 p-4 shadow-xl backdrop-blur-xl lg:hidden">
             <div className="flex flex-col gap-1.5 text-sm font-medium">
               {NAV_LINKS.map((item) => (
                 <Link
@@ -148,7 +147,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         )}
       </div>
 
-      <main className={isHome ? "flex-1" : "flex-1 pt-20"}>{children}</main>
+      <main className="flex-1">{children}</main>
 
       <FaqSection />
 

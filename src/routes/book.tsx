@@ -27,7 +27,7 @@ function BookPage() {
 
   return (
     <SiteLayout>
-      <section className="border-b border-border bg-secondary/40 py-14 sm:py-16">
+      <section className="border-b border-border bg-secondary/40 pt-32 pb-14 sm:pt-36 sm:pb-16">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
             Online Scheduling

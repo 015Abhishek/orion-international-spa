@@ -58,7 +58,14 @@ function Index() {
             </p>
 
             <h1 className="font-display text-5xl font-medium uppercase leading-[0.95] tracking-tight text-foreground sm:text-6xl lg:text-[4.5rem]">
-              Orion <span className="font-normal lowercase italic text-primary">&amp;</span>
+              <span className="inline-flex items-baseline gap-3 sm:gap-4">
+                <img
+                  src="/images/orion-wordmark.png"
+                  alt="Orion"
+                  className="inline-block h-[0.88em] w-auto translate-y-[0.04em] object-contain"
+                />
+                <span className="font-normal lowercase italic text-primary">&amp;</span>
+              </span>
               <br />
               <span className="text-primary">Wellness</span> Spa
             </h1>

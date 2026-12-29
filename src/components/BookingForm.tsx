@@ -47,20 +47,54 @@ export function BookingForm({ initialService }: { initialService?: string }) {
     }
   }, [initialService]);
 
+  const handleNameChange = (value: string) => {
+    const sanitized = value.replace(/[^\p{L}\s.'-]/gu, "").slice(0, 30);
+    setName(sanitized);
+    if (bookingError) setBookingError(null);
+  };
+
+  const handlePhoneChange = (value: string) => {
+    let digits = value.replace(/\D/g, "");
+    // If pasted with India country code (e.g. +919876543210), strip leading 91
+    if (digits.length === 12 && digits.startsWith("91")) {
+      digits = digits.slice(2);
+    }
+    setPhone(digits.slice(0, 10));
+    if (bookingError) setBookingError(null);
+  };
+
   const handleBookingSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setBookingError(null);
 
-    if (!name.trim() || !phone.trim() || !preferredDate || !preferredTime) {
-      setBookingError("Please fill in your name, phone number, preferred date, and time.");
+    const trimmedName = name.trim();
+
+    if (!trimmedName || trimmedName.length < 2) {
+      setBookingError("Please enter a valid full name (letters only, 2–30 characters).");
       return;
     }
 
+    if (!/^\d{10}$/.test(phone)) {
+      setBookingError("Please enter a valid 10-digit mobile number after +91.");
+      return;
+    }
+
+    if (!preferredDate || preferredDate < todayStr) {
+      setBookingError("Please select today or a future date for your appointment.");
+      return;
+    }
+
+    if (!preferredTime) {
+      setBookingError("Please select a preferred appointment time.");
+      return;
+    }
+
+    setName(trimmedName);
     setBookingSubmitted(true);
   };
 
   const whatsappBookingMessage = encodeURIComponent(
-    `Hello Orion International Spa, I would like to request an appointment.\n\nName: ${name || "Guest"}\nPhone: ${phone || "-"}\nService: ${servicePreference}\nDuration: ${duration}\nGuest Type: ${guestType}\nDate: ${preferredDate}\nTime: ${formatTimeLabel(preferredTime)}${notes ? `\nNotes: ${notes}` : ""}`,
+    `Hello Orion International Spa, I would like to request an appointment.\n\nName: ${name || "Guest"}\nPhone: ${phone ? `+91 ${phone}` : "-"}\nService: ${servicePreference}\nDuration: ${duration}\nGuest Type: ${guestType}\nDate: ${preferredDate}\nTime: ${formatTimeLabel(preferredTime)}${notes ? `\nNotes: ${notes}` : ""}`,
   );
 
   return (
@@ -117,8 +151,11 @@ export function BookingForm({ initialService }: { initialService?: string }) {
                 id="guest-name"
                 type="text"
                 required
+                minLength={2}
+                maxLength={30}
+                autoComplete="name"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => handleNameChange(e.target.value)}
                 placeholder="Your name"
                 className="mt-1.5 w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
@@ -130,15 +167,24 @@ export function BookingForm({ initialService }: { initialService?: string }) {
               >
                 Phone Number
               </label>
-              <input
-                id="guest-phone"
-                type="tel"
-                required
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+91 98XXX XXXXX"
-                className="mt-1.5 w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-              />
+              <div className="mt-1.5 flex items-center overflow-hidden rounded-xl border border-input bg-background focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20">
+                <span className="select-none border-r border-input bg-muted/40 px-3 py-2.5 text-sm font-medium text-foreground">
+                  +91
+                </span>
+                <input
+                  id="guest-phone"
+                  type="tel"
+                  inputMode="numeric"
+                  required
+                  minLength={10}
+                  maxLength={10}
+                  autoComplete="tel-national"
+                  value={phone}
+                  onChange={(e) => handlePhoneChange(e.target.value)}
+                  placeholder="98XXX XXXXX"
+                  className="w-full bg-transparent px-3.5 py-2.5 text-sm outline-none"
+                />
+              </div>
             </div>
           </div>
 
@@ -262,11 +308,13 @@ export function BookingForm({ initialService }: { initialService?: string }) {
             <textarea
               id="guest-notes"
               rows={3}
+              maxLength={300}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Sauna preference, pressure level, or accessibility requests..."
               className="mt-1.5 w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
             />
+            <p className="mt-1 text-right text-xs text-muted-foreground">{notes.length}/300</p>
           </div>
 
           {bookingError && <p className="text-sm font-medium text-destructive">{bookingError}</p>}
